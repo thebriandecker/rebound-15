@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Rebound 15 &middot; Free Waitlist &middot; Brian Decker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312304D'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='800' text-anchor='middle' fill='%23FFC83D' font-family='Arial,sans-serif'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://thebriandecker.github.io/rebound-15/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Wealth Society">
@@ -18,7 +19,7 @@
 <meta name="description" content="The Rebound 15: 15 stocks built for the next 12 months, each with a four-zone Value Ladder and weekly email alerts. Waitlist price $147, then $297. Waitlist closes Friday, December 4.">
 <!--
   REDESIGN v3 (Dec 2, 2026): light editorial, Manrope only.
-  WIRE: VIMEO_EMBED_URL   -> vertical 9:16 Vimeo player URL (set in script)
+  Video: self-hosted vsl.mp4 (native 9:16 player)
   WIRE: BEEHIIV_FORM_ACTION -> Beehiiv form endpoint for the separate Rebound 15 waitlist list (payload first_name, email)
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +88,7 @@ p.lead{font-size:19px;color:var(--body);margin:0 0 34px;max-width:720px}
 .vbezel{background:var(--ink);padding:9px;border-radius:30px;box-shadow:0 18px 40px rgba(15,23,42,.18)}
 .video{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000}
 .video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video video{position:absolute;inset:0;width:100%;height:100%}
 .play{position:absolute;inset:0;border:0;background:linear-gradient(0deg,rgba(15,23,42,.75),rgba(15,23,42,0) 50%);cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 16px 22px;font-family:'Manrope',sans-serif}
 .play .pbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .play .pbtn:after{content:'';border-left:22px solid var(--ink);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
@@ -593,9 +594,7 @@ footer b{color:#FFFFFF!important}
   </div>
   <div class="hero-video">
     <div class="vbezel"><div class="video" id="video">
-      <!-- WIRE: VIMEO_EMBED_URL (vertical 9:16). Set VIMEO_EMBED_URL in the script. -->
-      <img src="assets/vsl-poster.jpg" alt="Brian Decker">
-      <button class="play" id="playBtn" type="button" aria-label="Play the 3-minute video"><span class="pbtn"></span><span class="cap">Why not every stock rebounds<small>About 3 minutes &middot; sound on</small></span></button>
+      <video id="vsl" controls playsinline preload="metadata" poster="vsl-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"><source src="vsl.mp4" type="video/mp4"></video>
     </div></div>
     <div class="vlabel">Watch the 3-minute video</div>
   </div>
@@ -885,7 +884,6 @@ footer b{color:#FFFFFF!important}
 <script>
 // ---- Configuration (WIRE these) ----
 var FORM_ACTION = "";      // unused: forms are the Beehiiv embed (form 560faf2c..., list Rebound 15 Waitlist)
-var VIMEO_EMBED_URL = "https://player.vimeo.com/video/1252212026?dnt=1&title=0&byline=0&portrait=0&autoplay=1";
 var WAITLIST_CLOSES_AT = new Date("2026-12-05T06:59:00Z"); // Fri Dec 4, 11:59 PM Phoenix
 var RELEASE_AT = new Date("2026-12-10T16:00:00Z");         // Thu Dec 10, 9:00 AM Phoenix placeholder
 var CLOSE_AT   = new Date("2026-12-13T16:00:00Z");         // Sun Dec 13, 9:00 AM Phoenix: goes to $297
@@ -905,12 +903,6 @@ function tick(){
   else fill(now,"2","cdLabel2","Launch price ended");
 }
 tick(); setInterval(tick,1000);
-
-document.getElementById("playBtn").addEventListener("click",function(){
-  var box=document.getElementById("video");
-  if(VIMEO_EMBED_URL){box.innerHTML='<iframe src="'+VIMEO_EMBED_URL+'" title="The Rebound 15 video" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>';}
-  else{this.querySelector(".cap").innerHTML="Video slot: Vimeo link goes here<small>(preview build)</small>";}
-});
 
 function showThanks(name){
   document.body.classList.add("is-thanks");
