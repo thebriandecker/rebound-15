@@ -108,6 +108,32 @@ p.lead{font-size:19px;color:var(--body);margin:0 0 34px;max-width:720px}
   .wl-form.inline{grid-template-columns:1fr}
 }
 
+/* v2: price block, problem/solution, fomo */
+.price{display:block;margin:0 0 14px}
+.price .prow{display:flex;align-items:baseline;gap:14px}
+.price .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:8px}
+.price .pbadge{display:inline-block;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.price .pnote{font-size:15px;font-weight:700;color:var(--ink)}
+.price .onetime{margin-top:8px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.midbox .price .prow,.midbox .price .pmeta,.final .price .prow,.final .price .pmeta{justify-content:center}
+.pain,.firsttime{font-size:16.5px;line-height:1.5;margin:0 0 12px;max-width:560px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:6px 0 22px}
+.vs-col{border-radius:16px;padding:24px 26px}
+.vs-col.bad{background:#FEF2F2;border:1.5px solid #FCA5A5}
+.vs-col.good{background:#ECFDF5;border:1.5px solid #34D399}
+.vs-h{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.vs-col.bad .vs-h{color:#B91C1C} .vs-col.good .vs-h{color:#047857}
+.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.vs li{font-size:17px;line-height:1.45;color:#0B0C10;padding-left:26px;position:relative}
+.vs li:before{position:absolute;left:0;top:0;font-weight:800}
+.vs-col.bad li:before{content:'\2715';color:#DC2626} .vs-col.good li:before{content:'\2713';color:#059669}
+.fomo{background:#0F172A;color:#fff;border-left:6px solid #EF4444;border-radius:12px;padding:18px 22px;font-size:17.5px;line-height:1.5}
+.fomo b{color:#FCA5A5}
+.miss{max-width:560px;margin:22px auto 0;text-align:left;background:rgba(239,68,68,.12);border:1.5px solid #EF4444;border-radius:14px;padding:18px 22px}
+.miss-h{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FCA5A5;margin-bottom:10px}
+.miss ul{margin:0;padding-left:20px;color:#fff;font-size:16.5px;line-height:1.5} .miss li{margin:6px 0} .miss b{color:#fff}
+@media(max-width:860px){.vs{grid-template-columns:1fr}.price .prow{gap:12px}}
+
 /* timeline */
 .tlwrap{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:center}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
@@ -583,20 +609,22 @@ footer b{color:#FFFFFF!important}
     <div class="eyebrow">The Rebound 15 &middot; Free waitlist</div>
     <h1>Anyone can pick a stock. <span>The edge is the zone.</span></h1>
     <p class="sub">15 stocks built for the next 12 months &mdash; not day trades or short-term flips &mdash; each with a four-zone Value Ladder and weekly alerts, so you know what price zones to watch instead of guessing.</p>
+    <p class="pain"><b>Cash on the sidelines? Account took a hit?</b> The costly part isn't the dip. It's guessing the entry, then panicking out of it.</p>
+    <p class="firsttime"><b>I've never done this before until now:</b> a standalone 12-month, 15-stock list plus weekly Value Ladder and potential take-profit alerts, outside The Wealth Society.</p>
   </div>
   <div class="hero-form card">
-    <div class="deadline">Waitlist closes Friday, December 4</div>
+    <div class="deadline">Waitlist closes Friday, December 4 &middot; 11:59 PM Arizona</div>
     <h3>Join the free waitlist</h3>
-    <div class="price"><span class="was">$297</span><span class="now">$147</span><span class="pnote">Waitlist price &middot; goes to $297 after the waitlist window.<br>One-time. No subscription.</span></div>
+    <div class="price"><div class="prow"><span class="was">$297</span><span class="now">$147</span></div><div class="pmeta"><span class="pbadge">Waitlist price</span><span class="pnote">Goes to $297 after the 72-hour window</span></div><div class="onetime">One-time. No subscription.</div></div>
     <div id="form1" class="bh-slot">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="560faf2c-c750-4e69-8dc9-dc4241b47975"></script>
         <div class="micro">Free to join &middot; No card &middot; 10 seconds</div>
       </div>
-    <p class="excl">Thursday, December 10 is <b>exclusively for Wealth Letter subscribers on the waitlist</b>, at $147 for 72 hours. Everyone else waits until a later date, at $297.</p>
+    <p class="excl"><b>Miss Friday's cutoff and you miss the $147 window.</b> Thursday, December 10 is exclusively for Wealth Letter subscribers on the waitlist, at $147 for 72 hours. Everyone else waits until a later date, at $297.</p>
   </div>
   <div class="hero-video">
     <div class="vbezel"><div class="video" id="video">
-      <video id="vslVideo" autoplay muted loop playsinline preload="auto" poster="vsl-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"><source src="vsl.mp4" type="video/mp4"></video>
+      <video id="vslVideo" playsinline preload="auto" poster="vsl-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;"><source src="vsl.mp4" type="video/mp4"></video>
       <button class="sound-overlay" id="soundBtn" type="button" aria-label="Tap for sound">
         <span class="pbtn" aria-hidden="true"></span>
         <span class="sound-cta"><svg class="ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tap for Sound <span class="dur">2:42</span></span>
@@ -615,6 +643,34 @@ footer b{color:#FFFFFF!important}
     <div><b>Thu, Dec 10</b>$147 opens</div>
     <div><b>Sun, Dec 13</b>Goes to $297</div>
   </div>
+</div></section>
+
+<section data-g="2" id="problem"><div class="wrap">
+  <div class="kicker">The problem</div>
+  <h2 class="title">A sell-off isn't what hurts. Guessing is.</h2>
+  <p class="lead">Most investors don't lose the big moves to bad stocks. They lose them to bad timing and bad sizing, because they had no plan before the price moved.</p>
+  <div class="vs">
+    <div class="vs-col bad">
+      <div class="vs-h">Without zones, it usually goes like this</div>
+      <ul>
+        <li><b>You buy after a +30% run</b> because it finally feels safe.</li>
+        <li><b>You panic on a 15% dip</b> and sell near the low.</li>
+        <li><b>You oversize a flyer</b> because the story sounded great.</li>
+        <li><b>You sit in cash</b> and watch the rebound leave without you.</li>
+      </ul>
+    </div>
+    <div class="vs-col good">
+      <div class="vs-h">With The Rebound 15, you have the plan first</div>
+      <ul>
+        <li><b>15 names built for 12 months,</b> not this week's noise.</li>
+        <li><b>A four-zone Value Ladder</b> shows where each price sits right now.</li>
+        <li><b>Sizing buckets</b> (Small 1&ndash;2%, Medium 3&ndash;4%, Large 5&ndash;7%) show how I size each one.</li>
+        <li><b>Weekly alerts and potential take-profit levels</b> land in your inbox before the next leg moves.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fomo"><b>The next bounce will not wait for you.</b> The waitlist closes Friday, Dec 4 at 11:59 PM Arizona. If you're not on it, you won't get the Dec 10 release or the $147 window. This is the first time I've released a standalone list like this outside The Wealth Society.</div>
+  <p class="fine">Educational only, not financial advice. Zones do not predict what a stock does next, and stocks can fall as well as rise.</p>
 </div></section>
 
 <section data-g="2" id="ladder"><div class="wrap">
@@ -776,7 +832,7 @@ footer b{color:#FFFFFF!important}
   <div class="midbox">
     <div class="deadline" style="justify-content:center">Waitlist closes Friday, December 4</div>
     <h2>Stop guessing the price. Join before Friday.</h2>
-    <div class="price"><span class="was">$297</span><span class="now">$147</span><span class="pnote">Waitlist price &middot; goes to $297 after the waitlist window.<br>One-time. No subscription.</span></div>
+    <div class="price"><div class="prow"><span class="was">$297</span><span class="now">$147</span></div><div class="pmeta"><span class="pbadge">Waitlist price</span><span class="pnote">Goes to $297 after the 72-hour window</span></div><div class="onetime">One-time. No subscription.</div></div>
     <div id="form3" class="bh-slot">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="560faf2c-c750-4e69-8dc9-dc4241b47975"></script>
         <div class="micro">Free to join &middot; No card &middot; 10 seconds</div>
@@ -821,7 +877,7 @@ footer b{color:#FFFFFF!important}
   <div class="card" style="margin-top:46px">
     <div class="deadline">Waitlist closes Friday, December 4</div>
     <h3>Waitlist price</h3>
-    <div class="price"><span class="was">$297</span><span class="now">$147</span><span class="pnote">Waitlist price &middot; goes to $297 after the waitlist window.<br>One-time. No subscription.</span></div>
+    <div class="price"><div class="prow"><span class="was">$297</span><span class="now">$147</span></div><div class="pmeta"><span class="pbadge">Waitlist price</span><span class="pnote">Goes to $297 after the 72-hour window</span></div><div class="onetime">One-time. No subscription.</div></div>
     <a class="btn" href="#final">Join the Free Waitlist &rarr;</a>
     <p class="excl" style="text-align:center">Free to join. You're not buying anything today.</p>
   </div>
@@ -839,12 +895,16 @@ footer b{color:#FFFFFF!important}
 <section data-g="6" class="soft" id="faq"><div class="narrow">
   <div class="kicker">07 &middot; Quick answers</div>
   <h2 class="title">Quick answers</h2>
-  <details open><summary>What does it cost?</summary><p>The waitlist price is $147 (regularly $297). It opens Thursday, December 10, exclusively for Wealth Letter subscribers on the waitlist, at $147 for 72 hours. After the waitlist window, it goes to $297. One-time payment, no subscription. Joining the waitlist is free.</p></details>
+  <details open><summary>What does it cost?</summary><p>Joining the waitlist is free. The waitlist price is $147 (regularly $297). It opens Thursday, December 10, exclusively for Wealth Letter subscribers on the waitlist, at $147 for 72 hours. After that window, it goes to $297. One-time payment, no subscription.</p></details>
   <details open><summary>What exactly do I get?</summary><p>15 stock dossiers built for a 12-month horizon (stock, chart, four-zone Value Ladder, potential trim / take-profit levels, 12-month analyst target, forward earnings guidance, category, sector, thesis and risks, and how I personally size it in my own portfolio: Small 1&ndash;2%, Medium 3&ndash;4%, Large 5&ndash;7%), weekly Value Ladder email alerts with potential take-profit targets, and a personal walkthrough video from me.</p></details>
-  <details open><summary>How long are the 15 stocks for?</summary><p>All 15 are selected for a 12-month horizon &mdash; not day trades or short-term flips. You also get weekly Value Ladder email alerts with potential take-profit targets along the way.</p></details>
-  <details><summary>When does the waitlist close?</summary><p>Friday, December 4th, at 11:59 PM Arizona time. After that, you can't get on the list for the December 10 release.</p></details>
-  <details><summary>Who gets access on Thursday, December 10?</summary><p>Only Wealth Letter subscribers on the waitlist. Everyone else won't get access until a later date, and at $297.</p></details>
-  <details><summary>Is this financial advice?</summary><p>No. It's my personal research and an educational walkthrough. It isn't personalized to you. You decide what's right for your situation.</p></details>
+  <details open><summary>What makes this different from another stock list or newsletter?</summary><p>Most lists give you a name and a hope. Each of the 15 comes with a four-zone Value Ladder, a sizing bucket, potential trim / take-profit levels, the risks, and a weekly alert on which zone it's in. Real alert emails and my last list, including the one stock that lost, are shown above so you can judge the work yourself.</p></details>
+  <details><summary>How much money do I need to start?</summary><p>There's no minimum. The sizing buckets are percentages of a portfolio (Small 1&ndash;2%, Medium 3&ndash;4%, Large 5&ndash;7%), so they scale to any account size. That's how I size positions in my own portfolio. It's an educational example, not a number I can set for you.</p></details>
+  <details><summary>How much time does this take each week?</summary><p>About five minutes. The 15 stocks are 12-month holdings, not day trades. Each week the Value Ladder alert shows which zone each one is in and any potential take-profit targets, so you don't have to watch charts all day.</p></details>
+  <details><summary>What if I already own some of these stocks?</summary><p>That's common. The zone shows whether a stock is in a Great, Good, Fair or Average value area today, and the sizing bucket shows how I size it in my own portfolio. You can use both to think about whether to hold, add or wait. What you do is your decision.</p></details>
+  <details><summary>How do I know when to trim or take profits?</summary><p>Every dossier lists potential trim / take-profit levels, and the weekly alerts include updated potential take-profit targets. They're illustrative educational levels from my process, not instructions to buy or sell.</p></details>
+  <details><summary>Is this financial advice or copy-trading?</summary><p>No to both. It's my personal research and an educational walkthrough. Nothing is traded for you, nothing connects to your brokerage, and nothing is personalized to you. You decide what's right for your situation.</p></details>
+  <details><summary>Is it too late after the sell-off?</summary><p>Nobody can call the bottom, and I don't try to. The Value Ladder is built so you don't have to: it shows which price zone a stock is in, so you can think in zones instead of guessing one perfect entry. Zones do not predict what a stock does next, and stocks can fall as well as rise.</p></details>
+  <details><summary>When does the waitlist close, and what happens after?</summary><p>Friday, December 4th, at 11:59 PM Arizona time. Everyone on the list gets the Dec 10 release by email, with the $147 waitlist price for 72 hours. After Dec 4 you can't get on the list for that release, and everyone else waits until a later date, at $297.</p></details>
   <details><summary>Why aren't the 15 names shown now?</summary><p>The 15 names stay sealed until release day. Above you can see a full sample dossier (AMD is an educational example, and is not guaranteed to be on the list) so you know the depth you're getting.</p></details>
   <details><summary>How do I know the results are real?</summary><p>You can check them. The Nov 20 alert prices come straight from my alert emails, and the Jan&ndash;Jun 2026 summary includes the one stock that was down. Past results don't guarantee future results.</p></details>
   <details><summary>What happens to my email?</summary><p>You get a confirmation and the exclusive December 10 link. Unsubscribe anytime.</p></details>
@@ -854,8 +914,16 @@ footer b{color:#FFFFFF!important}
   <div class="deadline" style="justify-content:center">Waitlist closes Friday, December 4</div>
   <h2 class="title">Don't watch the next bounce from the sidelines.</h2>
   <p class="lead" style="margin-bottom:0">Thursday, December 10 is exclusively for Wealth Letter subscribers on the waitlist, at $147 for 72 hours, then $297.</p>
+  <div class="miss">
+    <div class="miss-h">If you're not on the list by Friday, Dec 4 at 11:59 PM Arizona</div>
+    <ul>
+      <li><b>No Dec 10 release link.</b> The release goes only to waitlist members.</li>
+      <li><b>No $147 waitlist price.</b> Everyone else waits until a later date, at $297.</li>
+      <li><b>The same guessing</b> on the next move, with no zones, sizing or take-profit levels ready.</li>
+    </ul>
+  </div>
   <div class="card">
-    <div class="price"><span class="was">$297</span><span class="now">$147</span><span class="pnote">Waitlist price &middot; goes to $297 after the waitlist window.<br>One-time. No subscription.</span></div>
+    <div class="price"><div class="prow"><span class="was">$297</span><span class="now">$147</span></div><div class="pmeta"><span class="pbadge">Waitlist price</span><span class="pnote">Goes to $297 after the 72-hour window</span></div><div class="onetime">One-time. No subscription.</div></div>
     <div id="form2" class="bh-slot">
         <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="560faf2c-c750-4e69-8dc9-dc4241b47975"></script>
         <div class="micro">Free to join &middot; No card &middot; Unsubscribe anytime</div>
@@ -914,15 +982,26 @@ tick(); setInterval(tick,1000);
 (function(){
   var v=document.getElementById("vslVideo"),ov=document.getElementById("soundBtn");
   if(!v||!ov)return;
+  function withSound(){
+    v.muted=false; v.loop=false; v.controls=true; ov.classList.add("is-off");
+  }
+  function mutedLoop(){
+    v.muted=true; v.setAttribute("muted",""); v.loop=true; v.controls=false; ov.classList.remove("is-off");
+    var q=v.play(); if(q&&q.catch)q.catch(function(){});
+  }
   function unmute(){
-    v.muted=false; v.loop=false; v.currentTime=0; v.controls=true;
-    var p=v.play(); if(p&&p.catch)p.catch(function(){});
-    ov.classList.add("is-off");
+    withSound(); v.currentTime=0;
+    var q=v.play(); if(q&&q.catch)q.catch(function(){});
   }
   ov.addEventListener("click",function(e){e.preventDefault();unmute();});
-  v.addEventListener("click",function(){if(v.muted||ov.classList.contains("is-off")===false)unmute();});
-  var start=v.play();
-  if(start&&start.catch)start.catch(function(){});
+  v.addEventListener("click",function(){if(v.muted)unmute();});
+  // 1) try to play WITH sound; 2) if the browser blocks it, fall back to muted autoplay + "Tap for Sound"
+  try{
+    v.muted=false;
+    var p=v.play();
+    if(p&&p.then){p.then(function(){ if(v.paused||v.muted){mutedLoop();}else{withSound();} }).catch(mutedLoop);}
+    else{mutedLoop();}
+  }catch(e){mutedLoop();}
 })();
 
 function showThanks(name){
